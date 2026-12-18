@@ -1,0 +1,23 @@
+[project]
+name = "20261218-pro"
+version = "0.1.0"
+description = "A browser-based hand gesture slideshow"
+readme = "README.md"
+authors = [
+    { name = "elsa0603", email = "square0603@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.3",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+20261218-pro = "_20261218_pro:main"
+
+[tool.uv.build-backend]
+module-name = "_20261218_pro"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>手勢圖片播放器｜手勢偵測</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-hand" viewBox="0 0 24 24">
+      <path d="M7 12V6a1.5 1.5 0 0 1 3 0v4-6a1.5 1.5 0 0 1 3 0v6-5a1.5 1.5 0 0 1 3 0v5-2a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-1.4a5 5 0 0 1-4.1-2.1l-3.2-4.6a1.6 1.6 0 0 1 2.5-2l1.2 1.2"/>
+    </symbol>
+    <symbol id="icon-video" viewBox="0 0 24 24">
+      <rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.1-4.1a1.5 1.5 0 0 0-2.1 0L5 21"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s7-3.5 7-9.8V5l-7-3-7 3v7.2C5 18.5 12 22 12 22Z"/><path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-first" viewBox="0 0 24 24"><path d="M6 5v14m11-13-6 6 6 6"/></symbol>
+    <symbol id="icon-last" viewBox="0 0 24 24"><path d="M18 5v14M7 6l6 6-6 6"/></symbol>
+    <symbol id="icon-index" viewBox="0 0 24 24">
+      <path d="M9 12V4.6a1.5 1.5 0 0 1 3 0V11a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v2.5a5.5 5.5 0 0 1-5.5 5.5h-3a5 5 0 0 1-3.9-1.9l-3.5-4.4a1.5 1.5 0 0 1 2.2-2l1.7 1.6"/>
+    </symbol>
+    <symbol id="icon-pinky" viewBox="0 0 24 24">
+      <path d="M16 12V5.6a1.5 1.5 0 0 1 3 0v9.9a5.5 5.5 0 0 1-5.5 5.5h-2.1a5 5 0 0 1-4-2l-3.2-4.2a1.5 1.5 0 0 1 2.2-2l1.6 1.5v-3.1a1.35 1.35 0 0 1 2.7 0v.4-1a1.35 1.35 0 0 1 2.7 0v1a1.3 1.3 0 0 1 2.6 0"/>
+    </symbol>
+    <symbol id="icon-fist" viewBox="0 0 24 24">
+      <path d="M6 13V8a1.5 1.5 0 0 1 3 0v2-4a1.5 1.5 0 0 1 3 0v4-4.5a1.5 1.5 0 0 1 3 0V10 7a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-12 0v-1Z"/><path d="M6 13a3 3 0 0 1 3-3h4a1.6 1.6 0 0 1 0 3.2h-2"/>
+    </symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="icon-flip" viewBox="0 0 24 24"><path d="M4 12h16M12 9V3m-3 3 3-3 3 3m-3 9v6m-3-3 3 3 3-3"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#icon-hand"></use></svg></span>
+        <span>手勢偵測</span>
+      </div>
+      <span class="privacy">
+        <svg class="icon"><use href="#icon-shield"></use></svg>
+        影像在裝置上處理
+      </span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>手勢圖片播放器</h1>
+      <p>用手勢控制圖片，或切換到表情模式查看辨識結果。</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="camera-heading">
+        <header class="panel-heading">
+          <h2 id="camera-heading"><svg class="icon"><use href="#icon-video"></use></svg>攝影機</h2>
+          <div class="camera-toolbar">
+            <div class="detector-switch" role="group" aria-label="偵測模式">
+              <button data-mode="gesture" type="button" aria-pressed="true">手勢</button>
+              <button data-mode="expression" type="button" aria-pressed="false">表情</button>
+            </div>
+            <span id="camera-status" class="camera-status" role="status">未開啟</span>
+          </div>
+        </header>
+        <div class="camera-stage stage">
+          <video id="camera" autoplay muted playsinline hidden></video>
+          <canvas id="landmarks" aria-hidden="true" hidden></canvas>
+          <div class="camera-corners" aria-hidden="true"></div>
+          <div class="camera-content">
+            <div id="camera-placeholder" class="camera-placeholder">
+              <span class="camera-icon"><svg class="icon"><use href="#icon-video"></use></svg></span>
+              <p id="camera-message" role="status" hidden></p>
+            </div>
+            <button id="camera-toggle" class="camera-toggle" type="button">
+              <svg class="icon"><use id="camera-toggle-icon" href="#icon-video"></use></svg>
+              <span id="camera-toggle-label">開啟攝影機</span>
+            </button>
+          </div>
+        </div>
+        <div class="camera-footer">
+          <div class="camera-feedback">
+            <span class="detection-dot" aria-hidden="true"></span>
+            <p id="detection-status" role="status">開啟後，請將單手放入畫面中。</p>
+          </div>
+          <div id="expression-options" class="expression-options" role="group" aria-label="要偵測的表情" hidden>
+            <button data-expression="all" type="button" aria-pressed="true">全部</button>
+            <button data-expression="happy" type="button" aria-pressed="false">開心</button>
+            <button data-expression="sad" type="button" aria-pressed="false">難過</button>
+            <button data-expression="angry" type="button" aria-pressed="false">生氣</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="gallery-heading">
+        <header class="panel-heading">
+          <h2 id="gallery-heading"><svg class="icon"><use href="#icon-image"></use></svg>圖片展示</h2>
+          <output id="slide-count" class="slide-count" aria-label="圖片進度">— / —</output>
+        </header>
+        <figure class="gallery-stage stage">
+          <img id="slide-image" alt="" hidden>
+          <figcaption id="slide-caption" hidden></figcaption>
+          <p id="gallery-message" role="status">載入圖片中…</p>
+        </figure>
+        <div class="playback" role="group" aria-label="圖片控制">
+          <button data-slide="first" type="button" disabled><svg class="icon"><use href="#icon-first"></use></svg>第一張</button>
+          <button data-slide="previous" type="button" disabled><svg class="icon"><use href="#icon-left"></use></svg>上一張</button>
+          <button data-slide="next" type="button" disabled><svg class="icon"><use href="#icon-right"></use></svg>下一張</button>
+          <button data-slide="last" type="button" disabled><svg class="icon"><use href="#icon-last"></use></svg>最後一張</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="gesture-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">手勢操作</h2>
+      <ul class="gesture-list">
+        <li><span class="gesture-icon"><svg class="icon"><use href="#icon-left"></use></svg></span><div><strong>手掌向左移</strong><span>上一張</span></div></li>
+        <li><span class="gesture-icon"><svg class="icon"><use href="#icon-right"></use></svg></span><div><strong>手掌向右移</strong><span>下一張</span></div></li>
+        <li><span class="gesture-icon"><svg class="icon"><use href="#icon-index"></use></svg></span><div><strong>只伸出食指</strong><span>第一張</span></div></li>
+        <li><span class="gesture-icon"><svg class="icon"><use href="#icon-pinky"></use></svg></span><div><strong>只伸出小指</strong><span>最後一張</span></div></li>
+        <li><span class="gesture-icon"><svg class="icon"><use href="#icon-fist"></use></svg></span><div><strong>握拳</strong><span>圖片半透明</span></div></li>
+        <li><span class="gesture-icon"><svg class="icon"><use href="#icon-flip"></use></svg></span><div><strong>OK 手勢</strong><span>圖片上下翻轉</span></div></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
